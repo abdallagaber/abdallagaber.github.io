@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Abdalla Gaber — .NET Developer from Alexandria, Egypt. ASP.NET Core, Dynamics 365 CRM, EF Core and SQL Server. ITI graduate, open to relocation." />
+<meta property="og:title" content="Abdalla Gaber — .NET Developer" />
+<meta property="og:description" content="ASP.NET Core & Dynamics 365 CRM developer. ITI graduate based in Alexandria, Egypt, open to relocation." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://abdallagaber.com" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4551f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='bold' fill='%23fff7ed' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E" />
+<title>Abdalla Gaber — .NET Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@1,8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7f2; --surface:#ffffff; --surface2:#f3ede3;
+    --ink:#1c1917; --muted:#5f574e; --line:#e5ddd0;
+    --accent:#b4551f; --accent-ink:#ffffff; --accent-soft:#fbeadd;
+    --teal:#0f5e5c; --code-bg:#211a15; --code-ink:#f3e9dc;
+    --shadow:0 18px 40px -18px rgba(90,50,20,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161210; --surface:#201a16; --surface2:#292019;
+      --ink:#f4ece2; --muted:#b8a894; --line:#3a2f26;
+      --accent:#e07b39; --accent-ink:#1c1005; --accent-soft:#3a2413;
+      --teal:#5fc4bd; --code-bg:#100c0a; --code-ink:#f3e9dc;
+      --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65; font-size:16px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:16px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700}
+  .monogram{
+    width:38px;height:38px;border-radius:10px;flex:none;
+    background:var(--accent);color:#fff7ed;
+    display:grid;place-items:center;
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;letter-spacing:.5px;
+  }
+  .brand small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;line-height:1.2}
+  nav.links{margin-left:auto;display:flex;gap:4px}
+  nav.links a{
+    color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;
+    padding:10px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover,nav.links a.active{color:var(--accent);background:var(--accent-soft)}
+  .nav-cta{
+    margin-left:8px;background:var(--accent);color:var(--accent-ink)!important;
+    padding:10px 16px!important;border-radius:999px;
+  }
+  .nav-cta:hover{filter:brightness(1.08)}
+  .burger{
+    margin-left:auto;display:none;background:none;border:1px solid var(--line);
+    border-radius:10px;width:44px;height:44px;cursor:pointer;color:var(--ink);
+    font-size:20px;line-height:1;
+  }
+  @media (max-width:760px){
+    .burger{display:block}
+    nav.links{
+      display:none;position:absolute;top:60px;left:0;right:0;
+      flex-direction:column;background:var(--surface);
+      border-bottom:1px solid var(--line);padding:10px 16px 16px;gap:2px;
+    }
+    nav.links.open{display:flex}
+    nav.links a{padding:12px}
+    .nav-cta{margin:8px 0 0;text-align:center;justify-content:center}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 40px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:auto -140px -220px auto;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,var(--accent-soft) 0%,transparent 68%);pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;position:relative}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;gap:32px} .hero{padding-top:40px} }
+  .hello{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--teal);margin:0 0 14px}
+  .hello::before{content:"// "}
+  h1{font-size:clamp(38px,7vw,60px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+  h1 .dot{color:var(--accent)}
+  .headline{font-size:clamp(17px,2.6vw,21px);font-weight:600;margin:0 0 16px}
+  .headline .sep{color:var(--accent);padding:0 2px}
+  .lede{color:var(--muted);max-width:56ch;margin:0 0 26px;font-size:16.5px}
+  .lede em{font-family:"Source Serif 4",Georgia,serif;font-size:18px;color:var(--ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;
+    padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;
+    text-decoration:none;border:1.5px solid var(--accent);cursor:pointer;
+    font-family:inherit;transition:transform .15s ease,filter .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.ghost:hover{background:var(--accent-soft)}
+  .socials{display:flex;gap:10px;margin-top:22px}
+  .socials a{
+    width:44px;height:44px;border:1px solid var(--line);border-radius:12px;
+    display:grid;place-items:center;color:var(--muted);background:var(--surface);
+    text-decoration:none;transition:color .15s,border-color .15s;
+  }
+  .socials a:hover{color:var(--accent);border-color:var(--accent)}
+  .socials svg{width:20px;height:20px;fill:currentColor}
+  .loc{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;margin-top:18px}
+  .loc .pin{color:var(--accent);font-size:15px}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--teal)}
+  .avail::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 18%,transparent)}
+
+  /* code card */
+  .code-card{
+    background:var(--code-bg);color:var(--code-ink);border-radius:16px;
+    box-shadow:var(--shadow);overflow:hidden;font-family:"IBM Plex Mono",monospace;
+    font-size:13px;line-height:1.75;
+  }
+  .code-head{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.09)}
+  .code-head i{width:11px;height:11px;border-radius:50%;display:block}
+  .code-head i:nth-child(1){background:#e0654a}.code-head i:nth-child(2){background:#e0a83c}.code-head i:nth-child(3){background:#5aa469}
+  .code-head span{margin-left:8px;font-size:12px;opacity:.65}
+  .code-card pre{margin:0;padding:18px 20px 22px;white-space:pre-wrap;word-break:break-word}
+  .k{color:#f0a35e}.t{color:#7fd1c8}.s{color:#b7d98a}.c{color:#9a8a76;font-style:italic}.p{color:#e8dcc8}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 8px;position:relative}
+  @media (max-width:760px){ .stats{grid-template-columns:repeat(2,1fr)} }
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{display:block;white-space:nowrap;font-size:26px;font-weight:800;letter-spacing:-.01em}
+  .stat b .u{color:var(--accent)}
+  .stat span{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:2px}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:14px;font-weight:500}
+  h2{font-size:clamp(26px,4vw,34px);margin:0;font-weight:800;letter-spacing:-.015em}
+  .sec-sub{color:var(--muted);max-width:64ch;margin:6px 0 28px}
+
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr} }
+  .about-grid p{margin:0 0 16px;color:var(--muted)}
+  .about-grid p strong{color:var(--ink)}
+  .fact-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;height:fit-content}
+  .fact-card h3{margin:0 0 14px;font-size:15px}
+  .fact{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--line);font-size:14px}
+  .fact:first-of-type{border-top:none;padding-top:0}
+  .fact span{color:var(--muted)}
+  .fact b{font-weight:600;text-align:right}
+
+  /* skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){ .skill-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .skill-grid{grid-template-columns:1fr} }
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .skill-card h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:10px}
+  .skill-card h3 .ic{
+    width:34px;height:34px;border-radius:9px;background:var(--accent-soft);
+    display:grid;place-items:center;font-size:16px;flex:none;
+  }
+  .skill-card p{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+  .tags li{
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;
+    background:var(--surface2);border:1px solid var(--line);
+    padding:5px 10px;border-radius:999px;
+  }
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){ .proj-grid{grid-template-columns:1fr} }
+  .proj{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:24px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s;
+  }
+  .proj:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .proj .kind{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--teal);text-transform:uppercase;letter-spacing:.08em}
+  .proj h3{margin:8px 0 10px;font-size:20px;line-height:1.3}
+  .proj p{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+  .proj ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:14px}
+  .proj ul li{margin-bottom:5px}
+  .proj ul li::marker{color:var(--accent)}
+  .proj .tags{margin-bottom:20px}
+  .proj .gh{
+    margin-top:auto;display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;font-size:14.5px;text-decoration:none;min-height:40px;
+  }
+  .proj .gh svg{width:18px;height:18px;fill:currentColor}
+  .proj .gh:hover{text-decoration:underline}
+
+  /* timeline */
+  .timeline{position:relative;margin-left:8px;padding-left:30px;border-left:2px solid var(--line)}
+  .job{position:relative;padding-bottom:34px}
+  .job:last-child{padding-bottom:6px}
+  .job::before{
+    content:"";position:absolute;left:-39px;top:6px;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent);
+  }
+  .job .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--accent);font-weight:500}
+  .job h3{margin:4px 0 2px;font-size:18px}
+  .job .org{color:var(--teal);font-weight:600;font-size:14.5px}
+  .job p{color:var(--muted);margin:8px 0 0;max-width:68ch;font-size:15px}
+
+  /* education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){ .edu-grid{grid-template-columns:1fr} }
+  .edu{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .edu .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--accent)}
+  .edu h3{margin:6px 0 4px;font-size:18px;line-height:1.35}
+  .edu .org{color:var(--teal);font-weight:600;font-size:14.5px}
+  .edu p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+  .badge{
+    display:inline-block;background:var(--accent-soft);color:var(--accent);
+    font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:999px;margin-top:12px;
+  }
+
+  /* contact */
+  .contact-card{
+    background:var(--code-bg);color:var(--code-ink);border-radius:22px;
+    padding:44px 32px;text-align:center;margin:28px 0 0;box-shadow:var(--shadow);
+  }
+  .contact-card h2{color:#fff7ed}
+  .contact-card p{color:#cbb99f;max-width:52ch;margin:12px auto 26px}
+  .contact-card .cta-row{justify-content:center}
+  .contact-card .btn.ghost{color:#f0a35e;border-color:#f0a35e}
+  .contact-card .btn.ghost:hover{background:rgba(240,163,94,.14)}
+  .email-line{
+    margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:14px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;
+  }
+  .email-line a{color:#f0a35e;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  .email-line a:hover{text-decoration:underline}
+  .copy-btn{
+    background:rgba(255,255,255,.08);color:var(--code-ink);border:1px solid rgba(255,255,255,.2);
+    border-radius:999px;padding:9px 16px;font-family:inherit;font-size:13px;font-weight:600;
+    cursor:pointer;min-height:40px;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.16)}
+
+  footer{padding:36px 0 44px;color:var(--muted);font-size:13.5px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
+  footer a{color:var(--muted);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+  footer a:hover{color:var(--accent)}
+  .foot-links{display:flex;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Abdalla Gaber — home">
+      <span class="monogram" aria-hidden="true">AG</span>
+      <span>Abdalla Gaber<small>.NET Developer</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="links" id="navLinks" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="hello">hello, I'm</p>
+          <h1>Abdalla Gaber<span class="dot">.</span></h1>
+          <p class="headline">.NET Developer <span class="sep">|</span> ASP.NET Core &amp; Dynamics 365 CRM <span class="sep">|</span> ITI Graduate</p>
+          <p class="lede">I build web applications and CRM solutions with <strong>C#, ASP.NET Core and SQL Server</strong> — and after teaching programming to <em>more than a thousand students</em>, I care as much about code that reads clearly as code that simply works.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn ghost" href="#contact">Get in Touch</a>
+          </div>
+          <div class="socials">
+            <a href="https://linkedin.com/in/abdallagaber" target="_blank" rel="noopener" aria-label="Abdalla Gaber on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a href="https://github.com/abdallagaber" target="_blank" rel="noopener" aria-label="Abdalla Gaber on GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.47 1.33.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/></svg>
+            </a>
+            <a href="mailto:abdallagaber@hotmail.com" aria-label="Email Abdalla Gaber">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-9.44 5.66a1 1 0 0 1-1.12 0L2 8.24V6.4l10 6 10-6v1.84z"/></svg>
+            </a>
+          </div>
+          <p class="loc"><span class="pin" aria-hidden="true">◎</span> Alexandria, Egypt · Open to relocation </p>
+        </div>
+
+        <div class="code-card" aria-label="A short code-style introduction">
+          <div class="code-head"><i></i><i></i><i></i><span>Abdalla.cs</span></div>
+<pre><span class="c">// Alexandria, Egypt</span>
+<span class="c">// Open to relocation</span>
+<span class="k">public class</span> <span class="t">Abdalla</span>
+    : <span class="t">DotNetDeveloper</span>
+{
+  <span class="k">public string</span>[] Stack =&gt;
+    { <span class="s">"C#"</span>, <span class="s">"ASP.NET Core"</span>,
+      <span class="s">"Dynamics 365"</span>,
+      <span class="s">"SQL Server"</span> };
+
+  <span class="k">public string</span> Philosophy =&gt;
+    <span class="s">"Clean architecture,"</span> +
+    <span class="s">" clear code"</span>;
+
+  <span class="c">// and counting…</span>
+  <span class="k">public int</span> StudentsTaught
+    =&gt; <span class="p">1000</span>;
+}</pre>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>1,000<span class="u">+</span></b><span>students taught programming, ages 6–18</span></div>
+        <div class="stat"><b>50<span class="u">+</span></b><span>instructors coordinated at iSchool</span></div>
+        <div class="stat"><b>3.8<span class="u">/4.0</span></b><span>CGPA — Excellent with Honors, Alexandria University</span></div>
+        <div class="stat"><b>ITI <span class="u">’26</span></b><span>Professional Development &amp; BI-infused CRM graduate</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>About</h2></div>
+      <p class="sec-sub">A developer who came up through teaching — and it shows in how I write and explain code.</p>
+      <div class="about-grid">
+        <div>
+          <p>I'm a <strong>.NET developer</strong> based in Alexandria, Egypt, and a graduate of the <strong>Information Technology Institute (ITI)</strong> Professional Development &amp; BI-infused CRM program, covering ASP.NET Core, C#, EF Core, SQL Server, Dynamics 365 and Angular.</p>
+          <p>My strongest ground is the Microsoft stack: <strong>ASP.NET Core Web API and MVC</strong> on the backend, <strong>Dynamics 365 CRM</strong> customization — entities, forms, views, workflows, ribbons and dashboards with JavaScript — and <strong>SQL Server</strong> work that goes beyond CRUD into stored procedures, indexing and query optimization. I design with Clean Architecture, CQRS, Repository/Unit of Work and SOLID principles, because maintainable structure is what lets a codebase grow without fighting back.</p>
+          <p>Before and alongside development, I've spent years as a <strong>coding instructor</strong> with Udacity, Almentor, iSchool and Eyouth, teaching over 1,000 students, and I coordinated a team of 50+ instructors at iSchool. Explaining a concept to a curious 12-year-old is the best training there is for writing code a teammate can actually follow. I also help organize <strong>GDG Alexandria</strong> community events.</p>
+        </div>
+        <aside class="fact-card" aria-label="Quick facts">
+          <h3>Quick facts</h3>
+          <div class="fact"><span>Based in</span><b>Alexandria, Egypt</b></div>
+          <div class="fact"><span>Open to</span><b>Relocation</b></div>
+          <div class="fact"><span>Focus</span><b>.NET Backend · CRM</b></div>
+          <div class="fact"><span>Education</span><b>BSc, Alexandria University</b></div>
+          <div class="fact"><span>Training</span><b>ITI CRM Program, 2026</b></div>
+          <div class="fact"><span>Languages</span><b>Arabic (native) · English B2</b></div>
+          <div class="fact"><span>Community</span><b>GDG Alexandria Organizer</b></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>Skills</h2></div>
+      <p class="sec-sub">Grouped the way I'd talk about them in an interview — strongest first.</p>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <h3><span class="ic" aria-hidden="true">⚙</span>Backend &amp; .NET</h3>
+          <p>My core. APIs and full-stack apps on the Microsoft stack.</p>
+          <ul class="tags"><li>C#</li><li>ASP.NET Core</li><li>Web API</li><li>MVC</li><li>EF Core</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3><span class="ic" aria-hidden="true">◆</span>Dynamics 365 CRM</h3>
+          <p>Cloud CRM customization from the ITI program and hands-on work.</p>
+          <ul class="tags"><li>Entities</li><li>Forms</li><li>Views</li><li>Workflows</li><li>Ribbons</li><li>Dashboards</li><li>JavaScript Customization</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3><span class="ic" aria-hidden="true">▦</span>Databases</h3>
+          <p>Relational design plus the performance side of SQL Server.</p>
+          <ul class="tags"><li>SQL Server</li><li>Stored Procedures</li><li>Indexing</li><li>Query Optimization</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3><span class="ic" aria-hidden="true">◐</span>Frontend</h3>
+          <p>Enough to ship complete products, front to back.</p>
+          <ul class="tags"><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3><span class="ic" aria-hidden="true">⌘</span>Architecture &amp; Patterns</h3>
+          <p>Structure that keeps a codebase honest as it grows.</p>
+          <ul class="tags"><li>Clean Architecture</li><li>CQRS</li><li>Repository</li><li>Unit of Work</li><li>SOLID</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3><span class="ic" aria-hidden="true">✦</span>Tools &amp; Languages</h3>
+          <p>Day-to-day tooling, and the languages I work in.</p>
+          <ul class="tags"><li>Git</li><li>Docker (basics)</li><li>Arabic — Native</li><li>English — B2</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>Projects</h2></div>
+      <p class="sec-sub">Three builds that show the range: a .NET e-commerce app, an AI healthcare platform, and a REST API backend.</p>
+      <div class="proj-grid">
+
+        <article class="proj">
+          <span class="kind">Full-Stack · .NET</span>
+          <h3>E-Commerce Web Application</h3>
+          <p>A full-stack e-commerce web application built with ASP.NET Core MVC, EF Core and SQL Server.</p>
+          <ul class="tags"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li></ul>
+          <a class="gh" href="https://github.com/abdallagaber/MVC_Project" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.47 1.33.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/></svg>
+            View on GitHub →
+          </a>
+        </article>
+
+        <article class="proj">
+          <span class="kind">Graduation Project · AI Healthcare</span>
+          <h3>Scanalyze</h3>
+          <p>An AI healthcare platform — my graduation project at Alexandria University.</p>
+          <ul class="tags"><li>AI Healthcare</li><li>Graduation Project</li></ul>
+          <a class="gh" href="https://github.com/Scanalyze-FCDS" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.47 1.33.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/></svg>
+            View on GitHub →
+          </a>
+        </article>
+
+        <article class="proj">
+          <span class="kind">REST API · Node.js</span>
+          <h3>Bookingo Backend</h3>
+          <p>The backend of a bookstore platform: a REST API built with Node.js, Express and MongoDB.</p>
+          <ul class="tags"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>REST API</li></ul>
+          <a class="gh" href="https://github.com/abdallagaber/bookingo-backend" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.47 1.33.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/></svg>
+            View on GitHub →
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>Experience</h2></div>
+      <p class="sec-sub">Teaching, coordinating and community work — the communication side of engineering.</p>
+      <div class="timeline">
+        <div class="job">
+          <span class="when">Jul 2025 — Sep 2025</span>
+          <h3>Instructor Coordinator</h3>
+          <span class="org">iSchool</span>
+          <p>Coordinated a team of 50+ coding instructors.</p>
+        </div>
+        <div class="job">
+          <span class="when">Feb 2024 — Present</span>
+          <h3>Coding Instructor</h3>
+          <span class="org">Udacity · Almentor · iSchool · Eyouth</span>
+          <p>Taught programming to 1,000+ students aged 6–18.</p>
+        </div>
+        <div class="job">
+          <span class="when">Jun 2024 — Present</span>
+          <h3>Organizer</h3>
+          <span class="org">GDG Alexandria · Volunteering</span>
+          <p>Organizer with GDG Alexandria, Alexandria's developer community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2>Education</h2></div>
+      <p class="sec-sub">Computer science foundations, then a year of enterprise Microsoft-stack training.</p>
+      <div class="edu-grid">
+        <div class="edu">
+          <span class="when">2021 — 2025</span>
+          <h3>Bachelor of Computers and Data Science</h3>
+          <span class="org">Alexandria University</span>
+          <p>Graduation project: Scanalyze, an AI healthcare platform.</p>
+          <span class="badge">Excellent with Honors · CGPA 3.8/4.0</span>
+        </div>
+        <div class="edu">
+          <span class="when">Completed September 2026</span>
+          <h3>Professional Development &amp; BI-infused CRM Program</h3>
+          <span class="org">Information Technology Institute (ITI)</span>
+          <p>Professional program covering ASP.NET Core, C#, EF Core, SQL Server, Dynamics 365 and Angular.</p>
+          <span class="badge">ITI Graduate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <h2>Let's build something clean.</h2>
+        <p>I'm a .NET Developer based in Alexandria, Egypt, and open to relocation. The fastest way to reach me is email or LinkedIn.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:abdallagaber@hotmail.com">Email Me</a>
+          <a class="btn ghost" href="https://linkedin.com/in/abdallagaber" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/abdallagaber" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="email-line">
+          <a href="mailto:abdallagaber@hotmail.com">abdallagaber@hotmail.com</a>
+          <button class="copy-btn" id="copyEmail" type="button">Copy email</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© <span id="year">2026</span> Abdalla Gaber · Alexandria, Egypt</span>
+    <div class="foot-links">
+      <a href="https://abdallagaber.com">abdallagaber.com</a>
+      <a href="https://linkedin.com/in/abdallagaber" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/abdallagaber" target="_blank" rel="noopener">GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mobile menu
+  var burger = document.getElementById('burger');
+  var links = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  // Active nav link
+  var navAnchors = links.querySelectorAll('a[href^="#"]');
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) {
+        navAnchors.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['about','skills','projects','experience','education','contact'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  // Copy email
+  var copyBtn = document.getElementById('copyEmail');
+  copyBtn.addEventListener('click', function(){
+    var email = 'abdallagaber@hotmail.com';
+    function done(){ copyBtn.textContent = 'Copied ✓'; setTimeout(function(){ copyBtn.textContent = 'Copy email'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, function(){ copyBtn.textContent = email; });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) { copyBtn.textContent = email; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
